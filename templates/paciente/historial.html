@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Historial Clínico{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>🏥 Historial Clínico: {{ paciente.nombre }}</h2>
+    <a href="{{ url_for('paciente.index') }}" class="btn btn-secondary">Volver</a>
+</div>
+
+<div class="card shadow-sm border-0 mb-4 bg-dark text-light">
+    <div class="card-body row">
+        <div class="col-md-4"><strong>Edad:</strong> {{ paciente.edad }} años</div>
+        <div class="col-md-4"><strong>Teléfono:</strong> {{ paciente.telefono }}</div>
+        <div class="col-md-4"><strong>Dirección:</strong> {{ paciente.direccion }}</div>
+    </div>
+</div>
+
+<h4 class="mb-3 text-muted">Consultas y Atenciones Realizadas</h4>
+
+{% if paciente.consultas %}
+    {% for consulta in paciente.consultas %}
+    <div class="card shadow-sm border-0 mb-3 border-start border-primary border-4">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center fw-bold text-secondary">
+            <span>📅 Fecha: {{ consulta.fecha.strftime('%d/%m/%Y %H:%M') }}</span>
+            <span>👨‍⚕️ Médico Atendió: {{ consulta.medico.nombre }} ({{ consulta.medico.especialidad }})</span>
+        </div>
+        <div class="card-body">
+            <p class="mb-2"><strong>Diagnóstico:</strong><br>{{ consulta.diagnostico }}</p>
+            <p class="mb-0"><strong>Tratamiento Recetado:</strong><br><span class="text-success">{{ consulta.tratamiento }}</span></p>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="alert alert-warning">El paciente no registra ninguna consulta médica en el sistema actual.</div>
+{% endif %}
+{% endblock %}

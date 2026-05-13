@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Añadir Médico{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 p-4">
+            <h3 class="mb-4">Registrar Médico Especialista</h3>
+            <form action="{{ url_for('medico.create') }}" method="POST">
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre Completo</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" required>
+                </div>
+                <div class="mb-3">
+                    <label for="especialidad" class="form-label">Especialidad</label>
+                    <input type="text" class="form-control" id="especialidad" name="especialidad" required>
+                </div>
+                <div class="mb-3">
+                    <label for="telefono" class="form-label">Teléfono Interno/Móvil</label>
+                    <input type="text" class="form-control" id="telefono" name="telefono" required>
+                </div>
+                <div class="mb-4">
+                    <label for="correo" class="form-label">Correo Electrónico Institucional</label>
+                    <input type="email" class="form-control" id="correo" name="correo" required>
+                </div>
+                <div>
+                    <button type="submit" class="btn btn-success">Guardar Alta Médica</button>
+                    <a href="{{ url_for('medico.index') }}" class="btn btn-secondary ms-2">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

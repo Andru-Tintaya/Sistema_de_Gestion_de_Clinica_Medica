@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Crear Usuario{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 p-4">
+            <h3 class="mb-4">Registrar Nuevo Personal</h3>
+            <form action="{{ url_for('usuario.create') }}" method="POST">
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre Completo</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" required>
+                </div>
+                <div class="mb-3">
+                    <label for="username" class="form-label">Nombre de Usuario (Login)</label>
+                    <input type="text" class="form-control" id="username" name="username" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input type="password" class="form-control" id="password" name="password" required>
+                </div>
+                <div class="mb-4">
+                    <label for="rol" class="form-label">Rol del Usuario</label>
+                    <select id="rol" name="rol" class="form-select" required>
+                        <option value="" disabled selected>Seleccione un rol...</option>
+                        <option value="admin">Administrador</option>
+                        <option value="medico">Médico</option>
+                        <option value="recepcion">Recepcionista</option>
+                    </select>
+                </div>
+                <div>
+                    <button type="submit" class="btn btn-primary">Registrar Usuario</button>
+                    <a href="{{ url_for('usuario.index') }}" class="btn btn-secondary ms-2">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

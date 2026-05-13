@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Listado de Pacientes{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Registro de Pacientes</h2>
+    <a href="{{ url_for('paciente.create') }}" class="btn btn-success">Registrar Paciente</a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <table class="table table-striped align-middle m-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre Completo</th>
+                    <th>Edad</th>
+                    <th>Dirección</th>
+                    <th>Teléfono</th>
+                    <th class="text-center">Historial</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for paciente in pacientes %}
+                <tr>
+                    <td>{{ paciente.id }}</td>
+                    <td><strong>{{ paciente.nombre }}</strong></td>
+                    <td>{{ paciente.edad }} años</td>
+                    <td>{{ paciente.direccion }}</td>
+                    <td>{{ paciente.telefono }}</td>
+                    <td class="text-center">
+                        <a href="{{ url_for('paciente.historial', id=paciente.id) }}" class="btn btn-sm btn-info text-dark fw-bold">👁️ Ver Clínico</a>
+                    </td>
+                    <td class="text-center">
+                        <a href="{{ url_for('paciente.edit', id=paciente.id) }}" class="btn btn-sm btn-primary me-1">Editar</a>
+                        {% if session.get('user_rol') == 'admin' %}
+                        <a href="{{ url_for('paciente.delete', id=paciente.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar registro?')">Eliminar</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

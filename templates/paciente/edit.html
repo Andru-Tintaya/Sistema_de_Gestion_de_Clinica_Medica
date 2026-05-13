@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Paciente{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 p-4">
+            <h3 class="mb-4">Modificar Paciente #{{ paciente.id }}</h3>
+            <form action="{{ url_for('paciente.edit', id=paciente.id) }}" method="POST">
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre Completo</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" value="{{ paciente.nombre }}" required>
+                </div>
+                <div class="mb-3">
+                    <label for="edad" class="form-label">Edad</label>
+                    <input type="number" min="0" class="form-control" id="edad" name="edad" value="{{ paciente.edad }}" required>
+                </div>
+                <div class="mb-3">
+                    <label for="direccion" class="form-label">Dirección</label>
+                    <input type="text" class="form-control" id="direccion" name="direccion" value="{{ paciente.direccion }}" required>
+                </div>
+                <div class="mb-4">
+                    <label for="telefono" class="form-label">Teléfono</label>
+                    <input type="text" class="form-control" id="telefono" name="telefono" value="{{ paciente.telefono }}" required>
+                </div>
+                <div>
+                    <button type="submit" class="btn btn-primary">Actualizar Datos</button>
+                    <a href="{{ url_for('paciente.index') }}" class="btn btn-secondary ms-2">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

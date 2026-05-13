@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Agendar Consulta{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 p-4">
+            <h3 class="mb-4">Registrar Nueva Consulta Médica</h3>
+            <form action="{{ url_for('consulta.create') }}" method="POST">
+                
+                <div class="mb-3">
+                    <label for="id_paciente" class="form-label">Seleccionar Paciente</label>
+                    <select id="id_paciente" name="id_paciente" class="form-select" required>
+                        <option value="" disabled selected>Seleccione...</option>
+                        {% for paciente in pacientes %}
+                            <option value="{{ paciente.id }}">{{ paciente.nombre }} (Edad: {{ paciente.id }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="id_medico" class="form-label">Seleccionar Médico Especialista</label>
+                    <select id="id_medico" name="id_medico" class="form-select" required>
+                        <option value="" disabled selected>Seleccione...</option>
+                        {% for medico in medicos %}
+                            <option value="{{ medico.id }}">{{ medico.nombre }} - [{{ medico.especialidad }}]</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="diagnostico" class="form-label">Diagnóstico de la Cita</label>
+                    <textarea class="form-control" id="diagnostico" name="diagnostico" rows="3" placeholder="Síntomas y diagnóstico preliminar..." required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="tratamiento" class="form-label">Tratamiento y Receta</label>
+                    <textarea class="form-control" id="tratamiento" name="tratamiento" rows="3" placeholder="Medicamentos, dosis..." required></textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label for="fecha" class="form-label">Fecha y Hora Programada</label>
+                    <input type="datetime-local" class="form-control" id="fecha" name="fecha">
+                </div>
+
+                <div>
+                    <button type="submit" class="btn btn-success">Agendar Consulta</button>
+                    <a href="{{ url_for('consulta.index') }}" class="btn btn-secondary ms-2">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

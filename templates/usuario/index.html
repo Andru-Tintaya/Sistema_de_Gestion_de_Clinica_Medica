@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Administración de Usuarios{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Panel de Usuarios (Personal)</h2>
+    <a href="{{ url_for('usuario.create') }}" class="btn btn-success">Nuevo Usuario</a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <table class="table table-striped align-middle m-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre Completo</th>
+                    <th>Nombre de Usuario</th>
+                    <th>Rol / Permisos</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for usuario in usuarios %}
+                <tr>
+                    <td>{{ usuario.id }}</td>
+                    <td>{{ usuario.nombre }}</td>
+                    <td>{{ usuario.username }}</td>
+                    <td><span class="badge bg-info text-dark">{{ usuario.rol }}</span></td>
+                    <td class="text-center">
+                        <a href="{{ url_for('usuario.edit', id=usuario.id) }}" class="btn btn-sm btn-primary me-1">Editar</a>
+                        <a href="{{ url_for('usuario.delete', id=usuario.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar este usuario?')">Eliminar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
